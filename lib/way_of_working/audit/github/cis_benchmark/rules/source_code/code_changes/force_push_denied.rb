@@ -36,7 +36,7 @@ module WayOfWorking
                   # Check if any existing ruleset denies force push
                   return unless existing_rulesets.none? { |ruleset| force_push_denied?(ruleset) }
 
-                  @errors << "Force push is not denied on all branches " \
+                  @errors << 'Force push is not denied on all branches ' \
                              "(found #{existing_rulesets.size} ruleset(s), none deny force push)"
                   apply_ruleset_fix if fix
                 end
@@ -44,23 +44,7 @@ module WayOfWorking
                 private
 
                 def required_ruleset_config
-                  {
-                    name: RULESET_NAME,
-                    target: 'branch',
-                    enforcement: 'active',
-                    conditions: {
-                      ref_name: {
-                        exclude: [],
-                        include: ['~ALL']
-                      }
-                    },
-                    rules: [
-                      {
-                        type: 'non_fast_forward'
-                      }
-                    ],
-                    bypass_actors: []
-                  }
+                  managed_ruleset_config('~ALL', [{ type: 'non_fast_forward' }])
                 end
 
                 def force_push_denied?(existing_ruleset)

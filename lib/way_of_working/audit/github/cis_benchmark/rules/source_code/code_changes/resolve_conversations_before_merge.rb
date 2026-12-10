@@ -44,18 +44,7 @@ module WayOfWorking
                 private
 
                 def required_ruleset_config
-                  {
-                    name: RULESET_NAME,
-                    target: 'branch',
-                    enforcement: 'active',
-                    conditions: default_branch_conditions,
-                    rules: [resolve_conversations_rule],
-                    bypass_actors: []
-                  }
-                end
-
-                def default_branch_conditions
-                  { ref_name: { exclude: [], include: ['~DEFAULT_BRANCH'] } }
+                  managed_ruleset_config('~DEFAULT_BRANCH', [resolve_conversations_rule])
                 end
 
                 # GitHub's ruleset API requires the full pull_request parameter set on creation,
