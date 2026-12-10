@@ -42,29 +42,19 @@ module WayOfWorking
                 private
 
                 def required_ruleset_config
+                  managed_ruleset_config('~DEFAULT_BRANCH', [pull_request_rule])
+                end
+
+                def pull_request_rule
                   {
-                    name: RULESET_NAME,
-                    target: 'branch',
-                    enforcement: 'active',
-                    conditions: {
-                      ref_name: {
-                        exclude: [],
-                        include: ['~DEFAULT_BRANCH']
-                      }
-                    },
-                    rules: [
-                      {
-                        type: 'pull_request',
-                        parameters: {
-                          required_approving_review_count: 0,
-                          dismiss_stale_reviews_on_push: true,
-                          require_code_owner_review: false,
-                          require_last_push_approval: false,
-                          required_review_thread_resolution: false
-                        }
-                      }
-                    ],
-                    bypass_actors: []
+                    type: 'pull_request',
+                    parameters: {
+                      required_approving_review_count: 0,
+                      dismiss_stale_reviews_on_push: true,
+                      require_code_owner_review: false,
+                      require_last_push_approval: false,
+                      required_review_thread_resolution: false
+                    }
                   }
                 end
 

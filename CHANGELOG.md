@@ -2,11 +2,23 @@
 
 All notable changes to this project will be documented in this file.
 
-The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
+The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
 ### Added
 
-- Initial release
+- Way of Working plugin that registers CIS Benchmark audit rules for GitHub repositories, tagged `cis`
+- Rule: branch protection is enforced on the default branch
+- Rule: previous approvals are dismissed when a pull request is updated
+- Rule: a CODEOWNERS file is present
+- Rule: code owner review is required for changes to owned code
+- Rule: all conversations are resolved before merging
+- Rule: linear history is required
+- Rule: force pushes are denied
+- Rule: branch deletions are denied
+- Rule: public repositories contain a SECURITY.md file
+- `--fix` support for ruleset-based rules, which creates or updates a ruleset named `Way of Working CIS: <rule>` so re-running converges instead of duplicating
+- CIS Benchmark coverage checklist in `docs/cis-benchmarks.md`
+- Requires Ruby 3.4 or later, `way_of_working` 2.3 or later (below 3.0) and `zeitwerk` 2.6.18 or later
