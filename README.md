@@ -1,7 +1,7 @@
 # WayOfWorking::Audit::Github::CisBenchmark
 
 <!-- Way of Working: Main Badge Holder Start -->
-![Way of Working Badge](https://img.shields.io/badge/Way_of_Working-v2.0.1-%238169e3?labelColor=black)
+![Way of Working Badge](https://img.shields.io/badge/Way_of_Working-v2.3.0-%238169e3?labelColor=black)
 <!-- Way of Working: Additional Badge Holder Start -->
 [![Inclusive Language](https://github.com/HealthDataInsight/way_of_working-audit-github-cis_benchmark/actions/workflows/inclusive-language.yml/badge.svg)](https://github.com/HealthDataInsight/way_of_working-audit-github-cis_benchmark/actions/workflows/inclusive-language.yml)
 <!-- Way of Working: Badge Holder End -->
