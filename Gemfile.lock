@@ -317,7 +317,7 @@ PLATFORMS
   x86_64-linux
 
 DEPENDENCIES
-  activesupport (~> 8.0, >= 8.0.5.2)
+  activesupport
   minitest (~> 5.0)
   mocha (~> 2.0)
   ndr_dev_support (>= 7.3.1)
