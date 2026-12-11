@@ -20,5 +20,6 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Rule: branch deletions are denied
 - Rule: public repositories contain a SECURITY.md file
 - `--fix` support for ruleset-based rules, which creates or updates a ruleset named `Way of Working CIS: <rule>` so re-running converges instead of duplicating
+- Short `cis_benchmark/<rule>` rule IDs (e.g. `cis_benchmark/force_push_denied`) for `--rule` and `--tag` filtering, replacing the full module-path IDs, with a test guarding against duplicate IDs (#6)
 - CIS Benchmark coverage checklist in `docs/cis-benchmarks.md`
 - Requires Ruby 3.4 or later, `way_of_working` 2.3 or later (below 3.0) and `zeitwerk` 2.6.18 or later
