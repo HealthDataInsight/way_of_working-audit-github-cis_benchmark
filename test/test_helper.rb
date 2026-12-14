@@ -32,4 +32,11 @@ module CisBenchmarkTestHelpers
       rules: rules
     }
   end
+
+  FakeContentFile = Struct.new(:content, :sha)
+
+  # Mimics the Octokit contents response shape (base64-encoded file content + blob sha)
+  def fake_contents(yaml_body, sha: 'fake-sha')
+    FakeContentFile.new(Base64.strict_encode64(yaml_body), sha)
+  end
 end

@@ -10,3 +10,4 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Added
 
 - Initial release
+- Dependabot vulnerability scanning rule: alerts, security updates, and ecosystem detection (bundler, docker, npm, uv, pip, cargo, swift) with security-update grouping
