@@ -19,6 +19,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Rule: force pushes are denied
 - Rule: branch deletions are denied
 - Rule: public repositories contain a SECURITY.md file
+- Rule: packages are automatically scanned for known vulnerabilities (Dependabot alerts, automated security updates, and ecosystem-aware `dependabot.yml` grouping for bundler, docker, npm, uv, pip, cargo, and swift)
 - `--fix` support for ruleset-based rules, which creates or updates a ruleset named `Way of Working CIS: <rule>` so re-running converges instead of duplicating
 - Short `cis_benchmark/<rule>` rule IDs (e.g. `cis_benchmark/force_push_denied`) for `--rule` and `--tag` filtering, replacing the full module-path IDs, with a test guarding against duplicate IDs (#6)
 - CIS Benchmark coverage checklist in `docs/cis-benchmarks.md`

@@ -130,7 +130,7 @@
 ### Validate Packages
 
 - [ ] Ensure an organization-wide dependency usage policy is enforced (Manual)
-- [ ] Ensure packages are automatically scanned for known vulnerabilities (Manual)
+- [x] Ensure packages are automatically scanned for known vulnerabilities (Manual)
 - [ ] Ensure packages are automatically scanned for license implications (Manual)
 - [ ] Ensure packages are automatically scanned for ownership change (Manual)
 

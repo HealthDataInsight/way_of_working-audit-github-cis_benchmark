@@ -20,7 +20,9 @@ module WayOfWorking
             CisBenchmark::Rules::SourceCode::CodeChanges::LinearHistoryRequired => 'linear_history_required',
             CisBenchmark::Rules::SourceCode::CodeChanges::PreviousPrApprovalsDismissed => 'previous_pr_approvals_dismissed',
             CisBenchmark::Rules::SourceCode::CodeChanges::ResolveConversationsBeforeMerge => 'resolve_conversations_before_merge',
-            CisBenchmark::Rules::SourceCode::RepositoryManagement::PublicSecurityFile => 'public_security_file'
+            CisBenchmark::Rules::SourceCode::RepositoryManagement::PublicSecurityFile => 'public_security_file',
+            CisBenchmark::Rules::Dependencies::ValidatePackages::DependencyVulnerabilityScanningEnabled =>
+              'dependency_vulnerability_scanning_enabled'
           }
 
           expected.each do |klass, short_name|
