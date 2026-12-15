@@ -39,26 +39,44 @@ module WayOfWorking
               # `self.class::RULESET_NAME`), so re-running --fix converges an
               # out-of-date ruleset instead of piling up duplicates.
               def apply_ruleset_fix
-                repo_name = @repo.full_name
-                managed_ruleset = rulesets.find { |ruleset| ruleset[:name] == self.class::RULESET_NAME }
-
-                if managed_ruleset
-                  $stdout.puts "Applying fix: Updating ruleset '#{self.class::RULESET_NAME}' on #{repo_name}"
-                  @client.patch("/repos/#{repo_name}/rulesets/#{managed_ruleset[:id]}", required_ruleset_config)
-                else
-                  $stdout.puts "Applying fix: Creating ruleset '#{self.class::RULESET_NAME}' on #{repo_name}"
-                  @client.post("/repos/#{repo_name}/rulesets", required_ruleset_config)
-                end
-
+                upsert_managed_ruleset
                 @errors.clear
               rescue Octokit::Error => e
-                warn "Failed to apply fix: #{e.class} - #{e.message}"
-                warn e.backtrace.join("\n") if ENV['DEBUG']
-                @errors << "Failed to apply fix: #{e.message}"
+                record_fix_failure('Failed to apply fix', e)
               rescue StandardError => e
-                warn "Unexpected error applying fix: #{e.class} - #{e.message}"
-                warn e.backtrace.join("\n") if ENV['DEBUG']
-                @errors << "Unexpected error applying fix: #{e.message}"
+                record_fix_failure('Unexpected error applying fix', e)
+              end
+
+              # The ruleset this rule manages, enforced on the branches matching ref_pattern
+              def managed_ruleset_config(ref_pattern, rules)
+                {
+                  name: self.class::RULESET_NAME,
+                  target: 'branch',
+                  enforcement: 'active',
+                  conditions: { ref_name: { exclude: [], include: [ref_pattern] } },
+                  rules: rules,
+                  bypass_actors: []
+                }
+              end
+
+              def upsert_managed_ruleset
+                repo_name = @repo.full_name
+                ruleset_name = self.class::RULESET_NAME
+                managed_ruleset = rulesets.find { |ruleset| ruleset[:name] == ruleset_name }
+
+                if managed_ruleset
+                  $stdout.puts "Applying fix: Updating ruleset '#{ruleset_name}' on #{repo_name}"
+                  @client.patch("/repos/#{repo_name}/rulesets/#{managed_ruleset[:id]}", required_ruleset_config)
+                else
+                  $stdout.puts "Applying fix: Creating ruleset '#{ruleset_name}' on #{repo_name}"
+                  @client.post("/repos/#{repo_name}/rulesets", required_ruleset_config)
+                end
+              end
+
+              def record_fix_failure(prefix, error)
+                warn "#{prefix}: #{error.class} - #{error.message}"
+                warn error.backtrace.join("\n") if ENV['DEBUG']
+                @errors << "#{prefix}: #{error.message}"
               end
             end
           end

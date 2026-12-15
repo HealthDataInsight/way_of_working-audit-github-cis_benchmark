@@ -44,23 +44,7 @@ module WayOfWorking
                 private
 
                 def required_ruleset_config
-                  {
-                    name: RULESET_NAME,
-                    target: 'branch',
-                    enforcement: 'active',
-                    conditions: {
-                      ref_name: {
-                        exclude: [],
-                        include: ['~DEFAULT_BRANCH']
-                      }
-                    },
-                    rules: [
-                      {
-                        type: 'deletion'
-                      }
-                    ],
-                    bypass_actors: []
-                  }
+                  managed_ruleset_config('~DEFAULT_BRANCH', [{ type: 'deletion' }])
                 end
 
                 def branch_deletion_denied?(existing_ruleset)

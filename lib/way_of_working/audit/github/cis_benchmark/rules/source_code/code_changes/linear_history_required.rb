@@ -42,18 +42,7 @@ module WayOfWorking
                 private
 
                 def required_ruleset_config
-                  {
-                    name: RULESET_NAME,
-                    target: 'branch',
-                    enforcement: 'active',
-                    conditions: default_branch_conditions,
-                    rules: [{ type: 'required_linear_history' }],
-                    bypass_actors: []
-                  }
-                end
-
-                def default_branch_conditions
-                  { ref_name: { exclude: [], include: ['~DEFAULT_BRANCH'] } }
+                  managed_ruleset_config('~DEFAULT_BRANCH', [{ type: 'required_linear_history' }])
                 end
 
                 def linear_history_required?(ruleset)

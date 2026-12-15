@@ -35,7 +35,7 @@ module WayOfWorking
                   # Check if any existing ruleset meets requirements
                   return unless existing_rulesets.none? { |ruleset| ruleset_meets_requirements?(ruleset) }
 
-                  @errors << "Default branch protection exists but does not meet requirements " \
+                  @errors << 'Default branch protection exists but does not meet requirements ' \
                              "(found #{existing_rulesets.size} ruleset(s), none meet requirements)"
                   apply_ruleset_fix if fix
                 end
@@ -43,30 +43,20 @@ module WayOfWorking
                 private
 
                 def required_ruleset_config
+                  managed_ruleset_config('~DEFAULT_BRANCH', [pull_request_rule])
+                end
+
+                def pull_request_rule
                   {
-                    name: RULESET_NAME,
-                    target: 'branch',
-                    enforcement: 'active',
-                    conditions: {
-                      ref_name: {
-                        exclude: [],
-                        include: ['~DEFAULT_BRANCH']
-                      }
-                    },
-                    rules: [
-                      {
-                        type: 'pull_request',
-                        parameters: {
-                          required_approving_review_count: 1,
-                          dismiss_stale_reviews_on_push: true,
-                          require_code_owner_review: false,
-                          require_last_push_approval: true,
-                          required_review_thread_resolution: true,
-                          allowed_merge_methods: ['squash']
-                        }
-                      }
-                    ],
-                    bypass_actors: []
+                    type: 'pull_request',
+                    parameters: {
+                      required_approving_review_count: 1,
+                      dismiss_stale_reviews_on_push: true,
+                      require_code_owner_review: false,
+                      require_last_push_approval: true,
+                      required_review_thread_resolution: true,
+                      allowed_merge_methods: ['squash']
+                    }
                   }
                 end
 
@@ -83,12 +73,12 @@ module WayOfWorking
                   actual_params = pr_rule[:parameters] || {}
 
                   # Check each required parameter meets or exceeds expectations
-                  check_required_approvals(actual_params, expected_params) &&
-                    check_boolean_requirements(actual_params, expected_params) &&
-                    check_merge_methods(actual_params, expected_params)
+                  required_approvals_met?(actual_params, expected_params) &&
+                    boolean_requirements_met?(actual_params, expected_params) &&
+                    merge_methods_allowed?(actual_params, expected_params)
                 end
 
-                def check_required_approvals(actual_params, expected_params)
+                def required_approvals_met?(actual_params, expected_params)
                   # Required approving review count must be at least as high as expected
                   required_count = actual_params[:required_approving_review_count] || 0
                   expected_count = expected_params[:required_approving_review_count]
@@ -96,7 +86,7 @@ module WayOfWorking
                   required_count >= expected_count
                 end
 
-                def check_boolean_requirements(actual_params, expected_params)
+                def boolean_requirements_met?(actual_params, expected_params)
                   # These boolean settings must be enabled if required
                   boolean_checks = %i[
                     dismiss_stale_reviews_on_push
@@ -110,13 +100,13 @@ module WayOfWorking
                   end
                 end
 
-                def check_merge_methods(actual_params, expected_params)
+                def merge_methods_allowed?(actual_params, expected_params)
                   # If merge methods are specified, ensure only allowed methods are enabled
                   expected_methods = expected_params[:allowed_merge_methods]
                   actual_methods = actual_params[:allowed_merge_methods]
 
                   # If no restriction is set in the actual ruleset, it's less strict
-                  return false if actual_methods.nil? || actual_methods.empty?
+                  return false if actual_methods.blank?
 
                   # Check that actual methods are a subset of or equal to expected methods
                   actual_methods.all? { |method| expected_methods.include?(method) }

@@ -15,6 +15,12 @@ module WayOfWorking
             def self.tags
               [:cis]
             end
+
+            # Shortens the default --rule ID (the full module path) down to
+            # e.g. "cis_benchmark/force_push_denied".
+            def self.rule_id
+              "cis_benchmark/#{name.demodulize.underscore}"
+            end
           end
         end
       end

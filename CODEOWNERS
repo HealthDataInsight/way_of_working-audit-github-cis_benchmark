@@ -7,3 +7,6 @@
 /.github/workflows/mega-linter.yml @HealthDataInsight/code-standards-team
 /.github/workflows/inclusive-language.yml @HealthDataInsight/code-standards-team
 /CODEOWNERS @HealthDataInsight/code-standards-team
+.markdownlintignore @HealthDataInsight/code-standards-team
+.markdownlint.* @HealthDataInsight/code-standards-team
+.yamllint.yml @HealthDataInsight/code-standards-team
