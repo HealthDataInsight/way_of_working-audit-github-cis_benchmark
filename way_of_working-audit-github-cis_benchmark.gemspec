@@ -16,7 +16,6 @@ Gem::Specification.new do |spec|
   spec.metadata['allowed_push_host'] = 'https://rubygems.org'
   spec.metadata['rubygems_mfa_required'] = 'true'
 
-  spec.metadata['homepage_uri'] = spec.homepage
   spec.metadata['source_code_uri'] = 'https://github.com/HealthDataInsight/way_of_working-audit-github-cis_benchmark'
   spec.metadata['changelog_uri'] = 'https://github.com/HealthDataInsight/way_of_working-audit-github-cis_benchmark/blob/main/CHANGELOG.md'
 
@@ -26,11 +25,10 @@ Gem::Specification.new do |spec|
   spec.files = IO.popen(%w[git ls-files -z], chdir: __dir__, err: IO::NULL) do |ls|
     ls.readlines("\x0", chomp: true).reject do |f|
       (f == gemspec) ||
-        f.start_with?(*%w[bin/ test/ spec/ features/ .git .github appveyor Gemfile])
+        f.start_with?(*%w[. bin/ test/ spec/ features/ appveyor Gemfile Rakefile CODEOWNERS
+                          docs/decisions/ docs/way_of_working/])
     end
   end
-  spec.bindir = 'exe'
-  spec.executables = spec.files.grep(%r{\Aexe/}) { |f| File.basename(f) }
   spec.require_paths = ['lib']
 
   spec.add_dependency 'way_of_working', '~> 2.3'

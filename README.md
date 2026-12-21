@@ -32,6 +32,14 @@ To run the GitHub audit in your project, run:
 way_of_working exec audit_github
 ```
 
+To run only the CIS Benchmark rules, filter by tag: `cis` for all of them, or `cis_level1` for the Level 1 rules. Add `--fix` to fix failures, and `--list-rules` to see each rule's ID and tags:
+
+```bash
+way_of_working exec audit_github --tag cis_level1
+way_of_working exec audit_github --tag cis_level1 --fix
+way_of_working exec audit_github --rule cis_benchmark/force_push_denied
+```
+
 ## Development
 
 After checking out the repo, run `bin/setup` to install dependencies. Then, run `rake test` to run the tests. You can also run `bin/console` for an interactive prompt that will allow you to experiment.

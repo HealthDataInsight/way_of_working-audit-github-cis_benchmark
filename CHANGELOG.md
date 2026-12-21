@@ -7,6 +7,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.1.0] - 2026-12-21
+
 ### Added
 
 - Way of Working plugin that registers CIS Benchmark audit rules for GitHub repositories, tagged `cis`
@@ -24,3 +26,6 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Short `cis_benchmark/<rule>` rule IDs (e.g. `cis_benchmark/force_push_denied`) for `--rule` and `--tag` filtering, replacing the full module-path IDs, with a test guarding against duplicate IDs (#6)
 - CIS Benchmark coverage checklist in `docs/cis-benchmarks.md`
 - Requires Ruby 3.4 or later, `way_of_working` 2.3 or later (below 3.0) and `zeitwerk` 2.6.18 or later
+
+[unreleased]: https://github.com/HealthDataInsight/way_of_working-audit-github-cis_benchmark/compare/v0.1.0...HEAD
+[0.1.0]: https://github.com/HealthDataInsight/way_of_working-audit-github-cis_benchmark/releases/tag/v0.1.0
