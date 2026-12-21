@@ -72,7 +72,7 @@ module WayOfWorking
       end
 
       Rules::Registry.register(CisBenchmark::Rules::SourceCode::CodeChanges::PreviousPrApprovalsDismissed,
-                               '1.1.4 Previous PR approvals dismissed')
+                               'Previous PR approvals dismissed')
     end
   end
 end

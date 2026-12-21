@@ -32,6 +32,30 @@ To run the GitHub audit in your project, run:
 way_of_working exec audit_github
 ```
 
+To run only the CIS Benchmark rules, filter by tag: `cis` for all of them, or `cis_level1` for the Level 1 rules. Add `--fix` to fix failures, and `--list-rules` to see each rule's ID and tags:
+
+```bash
+way_of_working exec audit_github --tag cis_level1
+way_of_working exec audit_github --tag cis_level1 --fix
+way_of_working exec audit_github --rule cis_benchmark/force_push_denied
+```
+
+### Coverage
+
+This plugin checks only some of the CIS GitHub Benchmark recommendations, so passing every rule does **not** mean a repository meets CIS Level 1. See the [coverage checklist](docs/cis-benchmarks.md) for which recommendations are checked.
+
+### GitHub access
+
+The audit uses the `GITHUB_TOKEN` described in the [Way of Working README](https://github.com/HealthDataInsight/way_of_working#readme). With a fine-grained token, these rules need these repository permissions:
+
+| Permission     | To audit | To `--fix`                                                                   |
+|----------------|----------|------------------------------------------------------------------------------|
+| Metadata       | Read     | Read                                                                         |
+| Contents       | Read     | Read and write, to update `.github/dependabot.yml`                           |
+| Administration | Read     | Read and write, to create rulesets and turn on Dependabot alerts and updates |
+
+With a classic token, use the `repo` scope. `--fix` also needs the token's owner to be an admin of the repository.
+
 ## Development
 
 After checking out the repo, run `bin/setup` to install dependencies. Then, run `rake test` to run the tests. You can also run `bin/console` for an interactive prompt that will allow you to experiment.
