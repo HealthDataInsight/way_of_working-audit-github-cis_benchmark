@@ -13,7 +13,8 @@ module WayOfWorking
                 include CisBenchmarkTestHelpers
 
                 def test_passes_when_a_ruleset_denies_deleting_the_default_branch
-                  rule = BranchDeletionDenied.new(nil, 'rule', fake_repo, [ruleset({ type: 'deletion' })], false)
+                  ruleset = default_branch_ruleset(rules: [{ type: 'deletion' }])
+                  rule = BranchDeletionDenied.new(nil, 'rule', fake_repo, [ruleset], false)
 
                   rule.validate
 
@@ -21,7 +22,8 @@ module WayOfWorking
                 end
 
                 def test_fails_when_no_ruleset_denies_deleting_the_default_branch
-                  rule = BranchDeletionDenied.new(nil, 'rule', fake_repo, [ruleset({ type: 'pull_request' })], false)
+                  ruleset = default_branch_ruleset(rules: [{ type: 'pull_request' }])
+                  rule = BranchDeletionDenied.new(nil, 'rule', fake_repo, [ruleset], false)
 
                   rule.validate
 
@@ -29,7 +31,8 @@ module WayOfWorking
                 end
 
                 def test_fails_when_the_ruleset_is_not_active
-                  rule = BranchDeletionDenied.new(nil, 'rule', fake_repo, [ruleset({ type: 'deletion' }, enforcement: 'evaluate')], false)
+                  ruleset = default_branch_ruleset(enforcement: 'evaluate', rules: [{ type: 'deletion' }])
+                  rule = BranchDeletionDenied.new(nil, 'rule', fake_repo, [ruleset], false)
 
                   rule.validate
 
@@ -44,12 +47,6 @@ module WayOfWorking
                   rule.validate
 
                   assert_empty rule.errors
-                end
-
-                private
-
-                def ruleset(rule, enforcement: 'active')
-                  default_branch_ruleset(enforcement: enforcement, rules: [rule])
                 end
               end
             end

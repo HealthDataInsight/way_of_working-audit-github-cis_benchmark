@@ -48,10 +48,10 @@ This plugin checks only some of the CIS GitHub Benchmark recommendations, so pas
 
 The audit uses the `GITHUB_TOKEN` described in the [Way of Working README](https://github.com/HealthDataInsight/way_of_working#readme). With a fine-grained token, these rules need these repository permissions:
 
-| Permission     | To audit | To `--fix`                                                                    |
-| -------------- | -------- | ----------------------------------------------------------------------------- |
-| Metadata       | Read     | Read                                                                          |
-| Contents       | Read     | Read and write, to update `.github/dependabot.yml`                            |
+| Permission     | To audit | To `--fix`                                                                   |
+|----------------|----------|------------------------------------------------------------------------------|
+| Metadata       | Read     | Read                                                                         |
+| Contents       | Read     | Read and write, to update `.github/dependabot.yml`                           |
 | Administration | Read     | Read and write, to create rulesets and turn on Dependabot alerts and updates |
 
 With a classic token, use the `repo` scope. `--fix` also needs the token's owner to be an admin of the repository.

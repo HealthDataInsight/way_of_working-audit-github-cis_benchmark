@@ -12,8 +12,11 @@ module WayOfWorking
               class PreviousPrApprovalsDismissedTest < Minitest::Test
                 include CisBenchmarkTestHelpers
 
+                STALE_APPROVALS_DISMISSED = { type: 'pull_request', parameters: { dismiss_stale_reviews_on_push: true } }.freeze
+
                 def test_passes_when_a_ruleset_dismisses_stale_approvals
-                  rule = PreviousPrApprovalsDismissed.new(nil, 'rule', fake_repo, [ruleset({ type: 'pull_request', parameters: { dismiss_stale_reviews_on_push: true } })], false)
+                  ruleset = default_branch_ruleset(rules: [STALE_APPROVALS_DISMISSED])
+                  rule = PreviousPrApprovalsDismissed.new(nil, 'rule', fake_repo, [ruleset], false)
 
                   rule.validate
 
@@ -21,7 +24,8 @@ module WayOfWorking
                 end
 
                 def test_fails_when_no_ruleset_dismisses_stale_approvals
-                  rule = PreviousPrApprovalsDismissed.new(nil, 'rule', fake_repo, [ruleset({ type: 'pull_request' })], false)
+                  ruleset = default_branch_ruleset(rules: [{ type: 'pull_request' }])
+                  rule = PreviousPrApprovalsDismissed.new(nil, 'rule', fake_repo, [ruleset], false)
 
                   rule.validate
 
@@ -29,7 +33,8 @@ module WayOfWorking
                 end
 
                 def test_fails_when_the_ruleset_is_not_active
-                  rule = PreviousPrApprovalsDismissed.new(nil, 'rule', fake_repo, [ruleset({ type: 'pull_request', parameters: { dismiss_stale_reviews_on_push: true } }, enforcement: 'evaluate')], false)
+                  ruleset = default_branch_ruleset(enforcement: 'evaluate', rules: [STALE_APPROVALS_DISMISSED])
+                  rule = PreviousPrApprovalsDismissed.new(nil, 'rule', fake_repo, [ruleset], false)
 
                   rule.validate
 
@@ -44,12 +49,6 @@ module WayOfWorking
                   rule.validate
 
                   assert_empty rule.errors
-                end
-
-                private
-
-                def ruleset(rule, enforcement: 'active')
-                  default_branch_ruleset(enforcement: enforcement, rules: [rule])
                 end
               end
             end
