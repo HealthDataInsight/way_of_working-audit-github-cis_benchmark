@@ -6,6 +6,8 @@
 [![Inclusive Language](https://github.com/HealthDataInsight/way_of_working-audit-github-cis_benchmark/actions/workflows/inclusive-language.yml/badge.svg)](https://github.com/HealthDataInsight/way_of_working-audit-github-cis_benchmark/actions/workflows/inclusive-language.yml)
 <!-- Way of Working: Badge Holder End -->
 
+[![Gem Version](https://badge.fury.io/rb/way_of_working-audit-github-cis_benchmark.svg)](https://badge.fury.io/rb/way_of_working-audit-github-cis_benchmark)
+
 Way of Working plugin providing CIS Benchmark audit rules for GitHub repositories.
 
 ## Installation
