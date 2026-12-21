@@ -1,0 +1,250 @@
+---
+file safety:
+  ".alexignore":
+    comments:
+    reviewed_by: timgentry
+    safe_revision: ca7a87d8a5c608f7a107c01e609263d7b651d05b
+  ".alexrc":
+    comments:
+    reviewed_by: timgentry
+    safe_revision: a54ceea2866027ecc990ee92f978972d217d0df5
+  ".github/ISSUE_TEMPLATE/decision-record.md":
+    comments:
+    reviewed_by: timgentry
+    safe_revision: ca7a87d8a5c608f7a107c01e609263d7b651d05b
+  ".github/linters/rubocop_defaults.yml":
+    comments:
+    reviewed_by: timgentry
+    safe_revision: ca7a87d8a5c608f7a107c01e609263d7b651d05b
+  ".github/pull_request_template.md":
+    comments:
+    reviewed_by: timgentry
+    safe_revision: ca7a87d8a5c608f7a107c01e609263d7b651d05b
+  ".github/workflows/inclusive-language.yml":
+    comments:
+    reviewed_by: timgentry
+    safe_revision: ca7a87d8a5c608f7a107c01e609263d7b651d05b
+  ".github/workflows/main.yml":
+    comments:
+    reviewed_by: timgentry
+    safe_revision: ca7a87d8a5c608f7a107c01e609263d7b651d05b
+  ".github/workflows/mega-linter.yml":
+    comments:
+    reviewed_by: timgentry
+    safe_revision: ca7a87d8a5c608f7a107c01e609263d7b651d05b
+  ".gitignore":
+    comments:
+    reviewed_by: timgentry
+    safe_revision: 28fd09d405f90adc5059e5ebadf05d46d1376fab
+  ".mega-linter.yml":
+    comments:
+    reviewed_by: timgentry
+    safe_revision: ca7a87d8a5c608f7a107c01e609263d7b651d05b
+  ".mise.toml":
+    comments:
+    reviewed_by:
+    safe_revision:
+  ".rubocop":
+    comments:
+    reviewed_by: timgentry
+    safe_revision: a54ceea2866027ecc990ee92f978972d217d0df5
+  ".yamllint.yml":
+    comments:
+    reviewed_by: timgentry
+    safe_revision: ca7a87d8a5c608f7a107c01e609263d7b651d05b
+  CHANGELOG.md:
+    comments:
+    reviewed_by:
+    safe_revision:
+  CODEOWNERS:
+    comments:
+    reviewed_by: timgentry
+    safe_revision: ca7a87d8a5c608f7a107c01e609263d7b651d05b
+  CODE_OF_CONDUCT.md:
+    comments:
+    reviewed_by: timgentry
+    safe_revision: ca7a87d8a5c608f7a107c01e609263d7b651d05b
+  Gemfile:
+    comments:
+    reviewed_by: timgentry
+    safe_revision: ca7a87d8a5c608f7a107c01e609263d7b651d05b
+  Gemfile.lock:
+    comments:
+    reviewed_by: timgentry
+    safe_revision: ca7a87d8a5c608f7a107c01e609263d7b651d05b
+  LICENSE.txt:
+    comments:
+    reviewed_by: timgentry
+    safe_revision: a54ceea2866027ecc990ee92f978972d217d0df5
+  README.md:
+    comments:
+    reviewed_by:
+    safe_revision:
+  Rakefile:
+    comments:
+    reviewed_by: timgentry
+    safe_revision: a54ceea2866027ecc990ee92f978972d217d0df5
+  bin/console:
+    comments:
+    reviewed_by: timgentry
+    safe_revision: a54ceea2866027ecc990ee92f978972d217d0df5
+  bin/setup:
+    comments:
+    reviewed_by: timgentry
+    safe_revision: ca7a87d8a5c608f7a107c01e609263d7b651d05b
+  docs/cis-benchmarks.md:
+    comments:
+    reviewed_by: timgentry
+    safe_revision: 8caa064c451113f7b010adab200ce73e55a0cd68
+  docs/decisions/0000-use-markdown-any-decision-records.md:
+    comments:
+    reviewed_by: timgentry
+    safe_revision: ca7a87d8a5c608f7a107c01e609263d7b651d05b
+  docs/decisions/README.md:
+    comments:
+    reviewed_by: timgentry
+    safe_revision: ca7a87d8a5c608f7a107c01e609263d7b651d05b
+  docs/decisions/adr-template.md:
+    comments:
+    reviewed_by: timgentry
+    safe_revision: ca7a87d8a5c608f7a107c01e609263d7b651d05b
+  docs/decisions/index.md:
+    comments:
+    reviewed_by: timgentry
+    safe_revision: ca7a87d8a5c608f7a107c01e609263d7b651d05b
+  docs/way_of_working/changelog.md:
+    comments:
+    reviewed_by: timgentry
+    safe_revision: ca7a87d8a5c608f7a107c01e609263d7b651d05b
+  docs/way_of_working/code-linting/index.md:
+    comments:
+    reviewed_by: timgentry
+    safe_revision: ca7a87d8a5c608f7a107c01e609263d7b651d05b
+  docs/way_of_working/code-linting/linters.md:
+    comments:
+    reviewed_by: timgentry
+    safe_revision: ca7a87d8a5c608f7a107c01e609263d7b651d05b
+  docs/way_of_working/code-of-conduct.md:
+    comments:
+    reviewed_by: timgentry
+    safe_revision: ca7a87d8a5c608f7a107c01e609263d7b651d05b
+  docs/way_of_working/decision-records.md:
+    comments:
+    reviewed_by:
+    safe_revision:
+  docs/way_of_working/inclusive-language.md:
+    comments:
+    reviewed_by: timgentry
+    safe_revision: ca7a87d8a5c608f7a107c01e609263d7b651d05b
+  docs/way_of_working/pull-request-template-and-guidelines.md:
+    comments:
+    reviewed_by: timgentry
+    safe_revision: ca7a87d8a5c608f7a107c01e609263d7b651d05b
+  docs/way_of_working/readme-badges.md:
+    comments:
+    reviewed_by: timgentry
+    safe_revision: ca7a87d8a5c608f7a107c01e609263d7b651d05b
+  docs/way_of_working/versioning.md:
+    comments:
+    reviewed_by: timgentry
+    safe_revision: ca7a87d8a5c608f7a107c01e609263d7b651d05b
+  lib/way_of_working/audit/github/cis_benchmark.rb:
+    comments:
+    reviewed_by: timgentry
+    safe_revision: 28fd09d405f90adc5059e5ebadf05d46d1376fab
+  lib/way_of_working/audit/github/cis_benchmark/plugin.rb:
+    comments:
+    reviewed_by: timgentry
+    safe_revision: 28fd09d405f90adc5059e5ebadf05d46d1376fab
+  lib/way_of_working/audit/github/cis_benchmark/rules/all.rb:
+    comments:
+    reviewed_by: timgentry
+    safe_revision: 8caa064c451113f7b010adab200ce73e55a0cd68
+  lib/way_of_working/audit/github/cis_benchmark/rules/base.rb:
+    comments:
+    reviewed_by: timgentry
+    safe_revision: 2d95d69c9f6287befea4de67b84cc143c3dc5694
+  lib/way_of_working/audit/github/cis_benchmark/rules/concerns/ruleset_finder.rb:
+    comments:
+    reviewed_by: timgentry
+    safe_revision: ca7a87d8a5c608f7a107c01e609263d7b651d05b
+  lib/way_of_working/audit/github/cis_benchmark/rules/dependencies/validate_packages/dependency_vulnerability_scanning_enabled.rb:
+    comments:
+    reviewed_by: timgentry
+    safe_revision: 8caa064c451113f7b010adab200ce73e55a0cd68
+  lib/way_of_working/audit/github/cis_benchmark/rules/source_code/code_changes/branch_deletion_denied.rb:
+    comments:
+    reviewed_by: timgentry
+    safe_revision: ca7a87d8a5c608f7a107c01e609263d7b651d05b
+  lib/way_of_working/audit/github/cis_benchmark/rules/source_code/code_changes/code_owner_review_required.rb:
+    comments:
+    reviewed_by: timgentry
+    safe_revision: ca7a87d8a5c608f7a107c01e609263d7b651d05b
+  lib/way_of_working/audit/github/cis_benchmark/rules/source_code/code_changes/code_owners_file_present.rb:
+    comments:
+    reviewed_by: timgentry
+    safe_revision: d04d5bf5698506996acba9ed99abb0b18cb351a1
+  lib/way_of_working/audit/github/cis_benchmark/rules/source_code/code_changes/default_branch_protection.rb:
+    comments:
+    reviewed_by: timgentry
+    safe_revision: ca7a87d8a5c608f7a107c01e609263d7b651d05b
+  lib/way_of_working/audit/github/cis_benchmark/rules/source_code/code_changes/force_push_denied.rb:
+    comments:
+    reviewed_by: timgentry
+    safe_revision: ca7a87d8a5c608f7a107c01e609263d7b651d05b
+  lib/way_of_working/audit/github/cis_benchmark/rules/source_code/code_changes/linear_history_required.rb:
+    comments:
+    reviewed_by: timgentry
+    safe_revision: ca7a87d8a5c608f7a107c01e609263d7b651d05b
+  lib/way_of_working/audit/github/cis_benchmark/rules/source_code/code_changes/previous_pr_approvals_dismissed.rb:
+    comments:
+    reviewed_by:
+    safe_revision:
+  lib/way_of_working/audit/github/cis_benchmark/rules/source_code/code_changes/resolve_conversations_before_merge.rb:
+    comments:
+    reviewed_by: timgentry
+    safe_revision: ca7a87d8a5c608f7a107c01e609263d7b651d05b
+  lib/way_of_working/audit/github/cis_benchmark/rules/source_code/repository_management/public_security_file.rb:
+    comments:
+    reviewed_by: timgentry
+    safe_revision: 28fd09d405f90adc5059e5ebadf05d46d1376fab
+  lib/way_of_working/audit/github/cis_benchmark/version.rb:
+    comments:
+    reviewed_by:
+    safe_revision:
+  test/test_helper.rb:
+    comments:
+    reviewed_by: timgentry
+    safe_revision: 8caa064c451113f7b010adab200ce73e55a0cd68
+  ? test/way_of_working/audit/github/cis_benchmark/rules/dependencies/validate_packages/dependency_vulnerability_scanning_enabled_test.rb
+  : comments:
+    reviewed_by: timgentry
+    safe_revision: 8caa064c451113f7b010adab200ce73e55a0cd68
+  test/way_of_working/audit/github/cis_benchmark/rules/source_code/code_changes/code_owner_review_required_test.rb:
+    comments:
+    reviewed_by: timgentry
+    safe_revision: d04d5bf5698506996acba9ed99abb0b18cb351a1
+  test/way_of_working/audit/github/cis_benchmark/rules/source_code/code_changes/code_owners_file_present_test.rb:
+    comments:
+    reviewed_by: timgentry
+    safe_revision: d04d5bf5698506996acba9ed99abb0b18cb351a1
+  test/way_of_working/audit/github/cis_benchmark/rules/source_code/code_changes/linear_history_required_test.rb:
+    comments:
+    reviewed_by: timgentry
+    safe_revision: d04d5bf5698506996acba9ed99abb0b18cb351a1
+  test/way_of_working/audit/github/cis_benchmark/rules/source_code/code_changes/resolve_conversations_before_merge_test.rb:
+    comments:
+    reviewed_by: timgentry
+    safe_revision: d04d5bf5698506996acba9ed99abb0b18cb351a1
+  test/way_of_working/audit/github/cis_benchmark/zeitwerk_loader_test.rb:
+    comments:
+    reviewed_by: timgentry
+    safe_revision: 28fd09d405f90adc5059e5ebadf05d46d1376fab
+  test/way_of_working/audit/github/cis_benchmark_test.rb:
+    comments:
+    reviewed_by: timgentry
+    safe_revision: 8caa064c451113f7b010adab200ce73e55a0cd68
+  way_of_working-audit-github-cis_benchmark.gemspec:
+    comments:
+    reviewed_by:
+    safe_revision:
