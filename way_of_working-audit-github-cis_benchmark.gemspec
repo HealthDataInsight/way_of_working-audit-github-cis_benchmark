@@ -25,7 +25,7 @@ Gem::Specification.new do |spec|
   spec.files = IO.popen(%w[git ls-files -z], chdir: __dir__, err: IO::NULL) do |ls|
     ls.readlines("\x0", chomp: true).reject do |f|
       (f == gemspec) ||
-        f.start_with?(*%w[. bin/ test/ spec/ features/ appveyor Gemfile Rakefile CODEOWNERS
+        f.start_with?(*%w[. bin/ test/ spec/ features/ appveyor Gemfile Rakefile CODEOWNERS code_safety.yml
                           docs/decisions/ docs/way_of_working/])
     end
   end
