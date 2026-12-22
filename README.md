@@ -51,7 +51,8 @@ The audit uses the `GITHUB_TOKEN` described in the [Way of Working README](https
 | Permission     | To audit | To `--fix`                                                                   |
 |----------------|----------|------------------------------------------------------------------------------|
 | Metadata       | Read     | Read                                                                         |
-| Contents       | Read     | Read and write, to update `.github/dependabot.yml`                           |
+| Contents       | Read     | Read and write, to push `.github/dependabot.yml` changes to a fix branch     |
+| Pull requests  | None     | Read and write, to open a pull request for `.github/dependabot.yml` changes  |
 | Administration | Read     | Read and write, to create rulesets and turn on Dependabot alerts and updates |
 
 With a classic token, use the `repo` scope. `--fix` also needs the token's owner to be an admin of the repository.
