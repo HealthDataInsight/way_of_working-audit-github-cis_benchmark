@@ -9,6 +9,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 
+- Dependabot rule: `--fix` now generates weekly, grouped version updates instead of daily ones. Security updates are unaffected, as they are raised as soon as an alert fires
+
 - Dependabot rule: every `dependabot.yml` update entry must allow `dependency-type: all`, so weekly version updates also bump sub-dependencies (e.g. `crass` via `loofah`) whose advisories GitHub hasn't reviewed yet. `--fix` adds it to existing and new entries
 
 ## [0.1.0] - 2026-12-21
