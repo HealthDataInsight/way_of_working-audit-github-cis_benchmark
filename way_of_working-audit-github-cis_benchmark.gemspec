@@ -31,6 +31,7 @@ Gem::Specification.new do |spec|
   end
   spec.require_paths = ['lib']
 
+  spec.add_dependency 'base64', '~> 0.2'
   spec.add_dependency 'way_of_working', '~> 2.3'
   spec.add_dependency 'zeitwerk', '~> 2.6', '>= 2.6.18'
 
