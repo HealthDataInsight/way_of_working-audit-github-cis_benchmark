@@ -10,9 +10,15 @@ module WayOfWorking
             module RulesetFinder
               private
 
-              # Find all rulesets that target the default branch
+              # Find all rulesets that apply to the default branch, however they target it:
+              # ~DEFAULT_BRANCH, ~ALL, or a ref name/pattern matching it, net of excludes.
               def find_default_branch_rulesets
-                find_rulesets_by_ref('~DEFAULT_BRANCH')
+                default_ref = "refs/heads/#{@repo.default_branch}"
+                rulesets.select do |ruleset|
+                  ref_name = ruleset.dig(:conditions, :ref_name) || {}
+                  ref_matches_any?(ref_name[:include],
+                                   default_ref) && !ref_matches_any?(ref_name[:exclude], default_ref)
+                end
               end
 
               # Find all rulesets that target all branches
@@ -25,6 +31,15 @@ module WayOfWorking
                 rulesets.select do |ruleset|
                   includes = ruleset.dig(:conditions, :ref_name, :include)
                   includes&.include?(ref_pattern)
+                end
+              end
+
+              def ref_matches_any?(patterns, default_ref)
+                Array(patterns).any? do |pattern|
+                  case pattern
+                  when '~ALL', '~DEFAULT_BRANCH' then true
+                  else File.fnmatch?(pattern, default_ref, File::FNM_PATHNAME)
+                  end
                 end
               end
 

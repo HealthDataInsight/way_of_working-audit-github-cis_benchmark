@@ -43,6 +43,35 @@ module WayOfWorking
 
                   assert_empty rule.errors
                 end
+
+                def conversation_ruleset(include:, exclude: [])
+                  default_branch_ruleset(rules: [{ type: 'pull_request',
+                                                   parameters: { required_review_thread_resolution: true } }]).
+                    merge(conditions: { ref_name: { include: include, exclude: exclude } })
+                end
+
+                def test_recognises_rulesets_targeting_default_branch_by_ref_pattern_or_all
+                  [['refs/heads/main'], ['refs/heads/ma*'], ['~ALL'], ['refs/heads/**']].each do |include|
+                    rule = ResolveConversationsBeforeMerge.new(nil, 'rule', fake_repo,
+                                                               [conversation_ruleset(include: include)], false)
+
+                    rule.validate
+
+                    assert_empty rule.errors, include.inspect
+                  end
+                end
+
+                def test_ignores_rulesets_not_applying_to_default_branch
+                  [conversation_ruleset(include: ['refs/heads/develop']),
+                   conversation_ruleset(include: ['refs/heads/*/main']),
+                   conversation_ruleset(include: ['~ALL'], exclude: ['refs/heads/main'])].each do |ruleset|
+                    rule = ResolveConversationsBeforeMerge.new(nil, 'rule', fake_repo, [ruleset], false)
+
+                    rule.validate
+
+                    refute_empty rule.errors, ruleset[:conditions].inspect
+                  end
+                end
               end
             end
           end
