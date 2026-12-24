@@ -9,8 +9,17 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 
+- Dependabot rule: also detects `github-actions`, `gomod`, `maven`, `gradle`, `composer`, `gitsubmodule`, `mix` and `pub`, and only counts an entry as covering a root-level manifest when its `directory`/`directories` match the root
+- Ruleset rules: a ruleset applies to the default branch when it targets it by `~DEFAULT_BRANCH`, `~ALL` or a matching `refs/heads/...` name or pattern, and doesn't exclude it
 - Dependabot rule: every `dependabot.yml` update entry must allow `dependency-type: all`, so weekly version updates also bump sub-dependencies (e.g. `crass` via `loofah`) whose advisories GitHub hasn't reviewed yet. `--fix` adds it to existing and new entries
 - Dependabot rule: `--fix` opens a pull request for `dependabot.yml` changes, so the default branch rulesets this plugin creates don't block it (#13)
+
+### Fixed
+
+- Dependabot rule: an empty, malformed or unexpectedly shaped `dependabot.yml` is reported as a rule error instead of raising
+- Dependabot rule: a failure enabling Dependabot alerts or security updates under `--fix` (e.g. a token without Administration write) is reported as a rule error instead of raising
+- Require and declare `base64` instead of relying on another gem loading it
+- `mise run test` runs the test suite
 
 ## [0.1.0] - 2026-12-21
 
